@@ -1,0 +1,14 @@
+/* Styles for the Privacy Policy and Terms pages only (privacy/index.html, terms/index.html). */
+.legal{background:#fbf9f4;color:#1a3627;padding:72px 0 112px}
+.legal .lg-wrap{max-width:48rem;margin:0 auto;padding:0 20px}
+.legal .lg-eyebrow{margin:0;font:600 .75rem/1 Manrope,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a6a24}
+.legal h1{margin:20px 0 0;font:300 clamp(2.2rem,4.8vw,4.2rem)/1.04 Fraunces,Georgia,serif;color:#1a3627}
+.legal .lg-date{margin:16px 0 0;font:500 .95rem/1.5 Manrope,system-ui,sans-serif;color:rgba(26,54,39,.6)}
+.legal .lg-body{margin-top:40px;padding-top:32px;border-top:1px solid rgba(26,54,39,.1);font:400 1.0625rem/1.75 Manrope,system-ui,sans-serif;color:rgba(26,54,39,.82)}
+.legal .lg-body p{margin:0 0 20px}
+.legal .lg-body strong{color:#1a3627;font-weight:700}
+.legal .lg-body ul{margin:0 0 20px;padding-left:1.25rem;list-style:disc}
+.legal .lg-body li{margin:0 0 10px;padding-left:4px}
+.legal .lg-body li::marker{color:#e2ad48}
+.legal .lg-body a{color:#1a3627;font-weight:600;text-decoration:underline;text-decoration-color:#e2ad48;text-underline-offset:4px;overflow-wrap:anywhere}
+@media (min-width:640px){.legal{padding:96px 0 144px}.legal .lg-wrap{padding:0 32px}}
