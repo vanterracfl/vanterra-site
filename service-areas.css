@@ -1,0 +1,36 @@
+/* Vanterra "Service areas" tabs section. Markup and behavior: service-areas.js */
+#vt-areas{--g-deep:#12281C;--g-panel:#21412F;--g-panel2:#284B37;--g-line:#35604A;--gold:#D4A437;--gold-hi:#F0CB6A;--cream:#F2E6C8;--muted:#B9C4B4;background:var(--g-deep);color:var(--cream);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding:72px 0;text-align:left}
+#vt-areas *,#vt-areas *::before,#vt-areas *::after{box-sizing:border-box}
+#vt-areas .vt-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+#vt-areas .vt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:28px}
+#vt-areas .vt-eyebrow{margin:0 0 14px;font-size:.74rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+#vt-areas h2{margin:0;font:600 clamp(2rem,4.2vw,3.2rem)/1.1 Cinzel,Georgia,serif;color:var(--cream);max-width:16ch}
+#vt-areas h2 span{color:var(--gold)}
+#vt-areas .vt-sub{margin:0;max-width:44ch;color:var(--muted)}
+#vt-areas .vt-tabs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;scrollbar-width:thin}
+#vt-areas .vt-tab{flex:none;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--g-line);background:transparent;color:var(--cream);font:600 .92rem Montserrat,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+#vt-areas .vt-tab:hover{border-color:var(--gold)}
+#vt-areas .vt-tab[aria-selected="true"]{background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-color:var(--gold);color:#11261B}
+#vt-areas .vt-tab:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+#vt-areas .vt-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;margin-top:8px}
+#vt-areas .vt-panel{background:var(--g-panel);border:1px solid var(--g-line);border-radius:18px;padding:34px}
+#vt-areas .vt-panel[hidden]{display:none}
+#vt-areas .vt-panel h3{margin:0 0 10px;font:600 clamp(1.4rem,2.4vw,1.9rem)/1.15 Cinzel,Georgia,serif;color:var(--cream)}
+#vt-areas .vt-panel p.vt-lead{margin:0 0 22px;color:var(--muted);max-width:56ch}
+#vt-areas .vt-label{margin:0 0 12px;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+#vt-areas ul.vt-cities{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:10px}
+#vt-areas ul.vt-cities li{display:inline-flex;align-items:center;gap:9px;margin:0;padding:9px 16px;border-radius:999px;background:var(--g-panel2);border:1px solid var(--g-line);font-weight:500;font-size:.95rem}
+#vt-areas ul.vt-cities li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+#vt-areas .vt-svc{display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:20px;border-top:1px solid var(--g-line);font-size:.92rem;color:var(--muted)}
+#vt-areas .vt-more{margin:22px 0 0;color:var(--muted)}
+#vt-areas .vt-more a{color:var(--gold);font-weight:600;text-decoration:none}
+#vt-areas .vt-est{background:linear-gradient(165deg,var(--g-panel2),var(--g-panel));border:1px solid rgba(212,164,55,.5);border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:16px}
+#vt-areas .vt-est h4{margin:0;font:600 1.35rem/1.2 Cinzel,Georgia,serif;color:var(--cream)}
+#vt-areas .vt-offer{padding:14px 16px;border-radius:12px;background:rgba(240,203,106,.1);border:1px solid rgba(212,164,55,.45);font-size:.92rem}
+#vt-areas .vt-offer b{color:var(--gold-hi)}
+#vt-areas .vt-num{margin:0;font:600 1.7rem Cinzel,Georgia,serif;color:var(--gold-hi)}
+#vt-areas .vt-btns{display:flex;flex-wrap:wrap;gap:10px}
+#vt-areas .vt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font:600 .9rem Montserrat,system-ui,sans-serif;text-decoration:none;border:1px solid rgba(242,230,200,.35);color:var(--cream)}
+#vt-areas .vt-btn.vt-gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-color:var(--gold);color:#11261B}
+#vt-areas .vt-est small{color:var(--muted);font-size:.85rem}
+@media (max-width:900px){#vt-areas{padding:56px 0}#vt-areas .vt-grid{grid-template-columns:1fr}#vt-areas .vt-head{flex-direction:column;align-items:flex-start;gap:14px}#vt-areas .vt-panel{padding:24px 20px}#vt-areas .vt-est{padding:24px 20px}}
