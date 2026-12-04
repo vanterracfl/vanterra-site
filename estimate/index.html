@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanterra | Free landscaping estimate</title>
+  <meta name="description" content="Get your free landscaping estimate in 60 seconds. Homes, businesses and HOAs across Central Florida.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Design tokens (one accent: Vanterra forest green) ---------- */
+    :root {
+      --accent: #1F6B45;          /* buttons, progress, accented words */
+      --accent-hover: #18563A;
+      --accent-surface: #EEF6F1;  /* badge, selected option */
+      --accent-border: #CFE5D8;
+      --accent-text: #1A5436;
+      --accent-icon: #2A7A50;
+      --text: #0F172A;            /* slate-900 */
+      --text-2: #475569;          /* slate-600 */
+      --text-3: #64748B;          /* slate-500, lightest allowed text */
+      --surface: #F8FAFC;         /* slate-50 inner cards */
+      --line: #E2E8F0;            /* slate-200 decorative card borders */
+      --control: #7C8BA1;         /* interactive borders, 3:1+ on white */
+      --page: #F1F5F9;            /* slate-100 desktop page */
+      --danger: #B42318;
+      --shadow-cta: 0 8px 20px -6px rgba(31, 107, 69, .4);
+      --shadow-card: 0 2px 10px -4px rgba(15, 23, 42, .05);
+      --shadow-frame: 0 4px 24px -6px rgba(15, 23, 42, .06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 40px 24px; background: #fff; color: var(--text);
+      font-family: Inter, system-ui, sans-serif; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, p, ul, ol { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    button, input { font: inherit; color: inherit; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    /* ---------- Frame: full-bleed on mobile, centered card on desktop ---------- */
+    .frame { width: 100%; }
+    .col { width: 100%; max-width: 327px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    @media (min-width: 768px) {
+      body { background: var(--page); }
+      .frame { max-width: 480px; background: #fff; border-radius: 24px; padding: 48px 40px; box-shadow: var(--shadow-frame); }
+    }
+
+    /* ---------- Screens and motion ---------- */
+    .screen { width: 100%; }
+    .screen.enter { animation: slideIn .25s ease both; }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    [tabindex="-1"]:focus-visible { outline: none; }
+
+    /* ---------- Landing ---------- */
+    .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; color: var(--text-3); }
+    .brand span { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; margin-bottom: 20px; border-radius: 999px;
+      background: var(--accent-surface); border: 1px solid var(--accent-border); color: var(--accent-text);
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .h1 { font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-align: center; margin-bottom: 16px; }
+    .h2 { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; text-align: center; margin-bottom: 12px; }
+    .accent { color: var(--accent); }
+    .sub { font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--text-2); text-align: center; margin-bottom: 32px; }
+    .card {
+      width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; margin-bottom: 32px; box-shadow: var(--shadow-card);
+    }
+    .label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+    .checks li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; font-weight: 500; line-height: 1.4; color: #334155; }
+    .checks li + li { margin-top: 14px; }
+    .checks svg { flex-shrink: 0; margin-top: 2px; color: var(--accent-icon); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 24px; border: 0; border-radius: 12px; cursor: pointer; text-decoration: none;
+      background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; box-shadow: var(--shadow-cta);
+      transition: background .2s ease, transform .1s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(.98); }
+    .btn .arrow { transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(4px); }
+    .btn[disabled] { opacity: .7; cursor: progress; }
+    .trust { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--text-3); }
+    .link-btn { margin-top: 16px; background: none; border: 0; padding: 4px 8px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--text-3); text-decoration: none; }
+    .link-btn:hover { color: var(--text-2); text-decoration: underline; }
+
+    /* ---------- Quiz top bar ---------- */
+    .topbar { width: 100%; position: sticky; top: 0; background: #fff; padding: 4px 0 20px; z-index: 2; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .back {
+      display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 6px 8px 6px 0;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text-2);
+    }
+    .back:hover { color: var(--text); }
+    .step { font-size: 12px; font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+    .bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .bar > div { height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+
+    /* ---------- Questions ---------- */
+    .q-title { font-size: 22px; font-weight: 800; line-height: 1.25; letter-spacing: -.02em; text-align: center; margin-bottom: 8px; }
+    .q-help { font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--text-2); text-align: center; margin-bottom: 4px; }
+    .options { width: 100%; margin-top: 20px; display: grid; gap: 10px; }
+    .opt {
+      width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 14px 16px; text-align: left;
+      background: #fff; border: 1.5px solid var(--control); border-radius: 12px; cursor: pointer;
+      font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.3;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .opt:hover { transform: scale(1.01); border-color: var(--accent); }
+    .opt:active { transform: scale(.98); }
+    .opt[aria-pressed="true"] { background: var(--accent-surface); border-color: var(--accent); color: var(--accent-text); }
+    .opt .tick {
+      margin-left: auto; width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%;
+      border: 1.5px solid var(--control); display: grid; place-items: center; color: transparent;
+    }
+    .opt[aria-pressed="true"] .tick { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* ---------- Schedule (day + time picker) ---------- */
+    .mini-label { align-self: flex-start; margin: 20px 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+    .dates { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .date {
+      min-height: 56px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      background: #fff; border: 1.5px solid var(--control); border-radius: 12px; cursor: pointer; line-height: 1.2;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .date:hover { transform: scale(1.02); border-color: var(--accent); }
+    .date:active { transform: scale(.97); }
+    .date .dow { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+    .date .day { font-size: 15px; font-weight: 700; color: var(--text); }
+    .date[aria-pressed="true"] { background: var(--accent-surface); border-color: var(--accent); }
+    .date[aria-pressed="true"] .dow, .date[aria-pressed="true"] .day { color: var(--accent-text); }
+    #windows-wrap { width: 100%; }
+    .options-tight { margin-top: 0; }
+    .opt .sub-time { display: block; font-size: 13px; font-weight: 500; color: var(--text-3); margin-top: 2px; }
+    .opt[aria-pressed="true"] .sub-time { color: var(--accent-text); }
+
+    /* ---------- Contact form ---------- */
+    .almost { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); text-align: center; margin-bottom: 8px; }
+    form { width: 100%; margin-top: 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .field label .opt-tag { font-weight: 500; color: var(--text-3); }
+    .field input {
+      width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid var(--control); border-radius: 12px; background: #fff;
+      font-size: 16px; /* 16px stops iOS zooming in */
+    }
+    .field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); border-radius: 12px; }
+    .field input[aria-invalid="true"] { border-color: var(--danger); }
+    .err { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--danger); }
+    .err:empty { display: none; }
+    .fine { margin-top: 14px; font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--text-3); text-align: center; }
+    .fine a { color: var(--text-2); text-decoration: underline; }
+
+    /* ---------- Thank-you ---------- */
+    .done-icon {
+      width: 56px; height: 56px; border-radius: 50%; margin-bottom: 24px; display: grid; place-items: center;
+      background: var(--accent-surface); border: 1px solid var(--accent-border); color: var(--accent);
+    }
+    .summary { font-size: 15px; font-weight: 500; line-height: 1.6; color: var(--text-2); text-align: center; margin-bottom: 28px; }
+    .next li { display: flex; gap: 12px; align-items: flex-start; }
+    .next li + li { margin-top: 14px; }
+    .next .n { width: 24px; flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .next p { font-size: 14px; font-weight: 500; line-height: 1.4; color: #334155; }
+    .offer {
+      width: 100%; margin: -12px 0 28px; padding: 12px 14px; border-radius: 12px;
+      background: var(--accent-surface); border: 1px solid var(--accent-border);
+      font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--accent-text); text-align: center;
+    }
+    .notice { width: 100%; margin-top: 16px; font-size: 13px; font-weight: 500; line-height: 1.5; color: var(--danger); text-align: center; }
+
+    .testbox { width: 100%; margin-top: 24px; padding: 14px; border: 1.5px dashed #B45309; border-radius: 12px; background: #FFFBEB; text-align: left; }
+    .testbox summary { cursor: pointer; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #92400E; }
+    .testbox p { margin: 10px 0 8px; font-size: 12px; line-height: 1.5; color: #78350F; }
+    .testbox pre { margin: 0; max-height: 260px; overflow: auto; padding: 10px; border-radius: 8px; background: #fff; border: 1px solid #FDE68A; font-size: 11px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; color: #1F2937; }
+    .testbox .link-btn { margin-top: 8px; padding-left: 0; color: #92400E; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="frame" aria-label="Vanterra free estimate">
+    <div class="col">
+      <p class="sr-only" id="live" aria-live="polite"></p>
+
+      <!-- ================= 1. LANDING ================= -->
+      <section id="landing" class="screen" aria-labelledby="landing-title">
+        <div class="col">
+          <div class="brand">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+            <span>Vanterra</span>
+          </div>
+
+          <span class="badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Free estimate · 60 seconds
+          </span>
+
+          <h1 class="h1" id="landing-title" tabindex="-1">Get your free landscaping estimate in <span class="accent">60 seconds</span>.</h1>
+
+          <p class="sub">For homes, businesses and HOAs across Central Florida. Answer 4 quick questions and we'll come back with a plan and a price.</p>
+
+          <div class="card">
+            <p class="label">What you'll get</p>
+            <ul class="checks">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>A free, no-pressure estimate from our team</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>Options that fit your budget, not a one-size quote</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>A call back within one business day</li>
+            </ul>
+          </div>
+
+          <button type="button" class="btn" id="start">
+            <span>Start my free estimate</span>
+            <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+          </button>
+
+          <p class="trust">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Free · No obligation · Central Florida</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 2-6. QUIZ (questions + contact) ================= -->
+      <section id="quiz" class="screen" hidden aria-labelledby="q-title">
+        <div class="topbar">
+          <div class="topbar-row">
+            <button type="button" class="back" id="back">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"></path></svg>
+              Back
+            </button>
+            <span class="step" id="step-label">Step 1 of 5</span>
+          </div>
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="bar"><div id="bar-fill"></div></div>
+        </div>
+
+        <!-- Question screen (content filled by script) -->
+        <div id="q-screen" class="col">
+          <h2 class="q-title" id="q-title" tabindex="-1"></h2>
+          <p class="q-help" id="q-help" hidden></p>
+          <div class="options" id="options" role="group" aria-labelledby="q-title"></div>
+        </div>
+
+        <!-- Schedule screen: pick a preferred day and time for the on-site estimate -->
+        <div id="schedule-screen" class="col" hidden>
+          <h2 class="q-title" id="schedule-title" tabindex="-1">When's a good time for your free estimate?</h2>
+          <p class="q-help">Pick a day and time that works. We'll call to confirm it.</p>
+
+          <p class="mini-label" id="dates-label">Day</p>
+          <div class="dates" id="dates" role="group" aria-labelledby="dates-label"></div>
+
+          <div id="windows-wrap" hidden>
+            <p class="mini-label" id="windows-label">Time</p>
+            <div class="options options-tight" id="windows" role="group" aria-labelledby="windows-label"></div>
+          </div>
+
+          <button type="button" class="link-btn" id="skip-schedule">No preference, just call me</button>
+        </div>
+
+        <!-- Contact screen -->
+        <div id="contact-screen" class="col" hidden>
+          <p class="almost">You're almost done</p>
+          <h2 class="q-title" id="contact-title" tabindex="-1">Where should we send your estimate?</h2>
+          <p class="q-help">We'll call you within one business day to set up your free estimate.</p>
+
+          <form id="lead-form" novalidate>
+            <div class="field">
+              <label for="f-name">First name</label>
+              <input id="f-name" name="firstName" type="text" autocomplete="given-name" required aria-describedby="e-name">
+              <span class="err" id="e-name"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(321) 555-0123" required aria-describedby="e-phone">
+              <span class="err" id="e-phone"></span>
+            </div>
+            <div class="field">
+              <label for="f-zip">ZIP code</label>
+              <input id="f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="e-zip">
+              <span class="err" id="e-zip"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email <span class="opt-tag">(optional)</span></label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email">
+              <span class="err" id="e-email"></span>
+            </div>
+
+            <button type="submit" class="btn" id="submit">
+              <span id="submit-text">Request my free estimate</span>
+              <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+            </button>
+            <p class="fine">We'll only use this to contact you about your estimate. <a id="privacy-link" href="#" target="_blank" rel="noopener">Privacy policy</a></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= 7. THANK-YOU ================= -->
+      <section id="done" class="screen" hidden aria-labelledby="done-title">
+        <div class="col">
+          <div class="done-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <h2 class="h2" id="done-title" tabindex="-1">You're all set.</h2>
+          <p class="summary" id="summary"></p>
+
+          <p class="offer" id="offer" hidden></p>
+
+          <div class="card">
+            <p class="label">What happens next</p>
+            <ol class="next">
+              <li><span class="n">01</span><p>We review your answers.</p></li>
+              <li><span class="n">02</span><p id="next-call">We call you within one business day to set a time.</p></li>
+              <li><span class="n">03</span><p>You get a free on-site estimate, with options for your budget.</p></li>
+            </ol>
+          </div>
+
+          <a class="btn" id="call-btn" href="#">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span id="call-text">Call us now</span>
+          </a>
+          <p class="notice" id="send-error" hidden></p>
+          <a class="link-btn" id="site-link" href="#">Back to the Vanterra website</a>
+
+          <!-- TEST MODE: only shows while CONFIG.leadWebhookUrl is empty -->
+          <details class="testbox" id="testbox" hidden open>
+            <summary>Test mode: this lead was not sent</summary>
+            <p>No webhook is set yet, so nothing went to GoHighLevel. This is exactly what will be sent once it is connected:</p>
+            <pre id="test-json"></pre>
+            <button type="button" class="link-btn" id="restart">Start over and test again</button>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =====================================================================
+    // CONFIG: edit this block only.
+    // =====================================================================
+    const CONFIG = {
+      brand: 'Vanterra',
+      phone: '321-371-1673',
+      siteUrl: 'https://vanterra-site-weld.vercel.app',
+      privacyUrl: 'https://vanterra-site-weld.vercel.app/privacy',
+      // Paste your GoHighLevel workflow "Inbound Webhook" URL (or a Zapier/Make
+      // catch hook) here BEFORE going live. Leads are POSTed to it as JSON.
+      leadWebhookUrl: '',
+      // Shown on the thank-you screen until the end date, then hidden automatically.
+      offer: {
+        text: 'Book by Dec 20 and get driveway pressure washing, mowing and edging free after your project is complete.',
+        endsOn: '2026-12-20'
+      },
+      // Estimate visit picker. Days use 0 = Sunday ... 6 = Saturday.
+      schedule: {
+        workDays: [1, 2, 3, 4, 5, 6],   // Monday to Saturday
+        daysToShow: 9,                  // how many open days to offer
+        startInDays: 1,                 // 1 = earliest is tomorrow
+        windows: [
+          { label: 'Morning', time: '8 to 11 am' },
+          { label: 'Midday', time: '11 am to 2 pm' },
+          { label: 'Afternoon', time: '2 to 5 pm' }
+        ]
+      }
+    };
+
+    // Budget ranges change if they pick lawn care (a monthly service) vs a project.
+    const BUDGET_MONTHLY = ['Under $150 a month', '$150 to $300 a month', '$300 to $600 a month', '$600+ a month', 'Not sure yet'];
+    const BUDGET_PROJECT = ['Under $2,500', '$2,500 to $5,000', '$5,000 to $15,000', '$15,000 or more', 'Not sure yet'];
+
+    const QUESTIONS = [
+      { key: 'propertyType', title: 'What kind of property is this for?',
+        options: ['Residential home', 'Commercial property', 'HOA or community', 'New construction'] },
+      { key: 'service', title: 'What do you need help with?',
+        options: ['Lawn care and maintenance', 'New landscaping (sod, rock, mulch, plants)', 'Pavers, patios and walls', 'Trees and palms', 'Irrigation or lighting', 'Not sure yet, I need ideas'] },
+      { key: 'budget', title: 'What budget are you working with?',
+        help: "A rough range is fine. It helps us suggest the right options.",
+        options: () => answers.service === 'Lawn care and maintenance' ? BUDGET_MONTHLY : BUDGET_PROJECT },
+      { key: 'timeline', title: 'When would you like to start?',
+        options: ['As soon as possible', 'Within the next month', 'In 1 to 3 months', 'Just planning for now'] }
+    ];
+    const SCHEDULE_STEP = QUESTIONS.length;      // visit picker
+    const CONTACT_STEP = QUESTIONS.length + 1;   // contact form
+    const TOTAL_STEPS = QUESTIONS.length + 2;
+
+    // =====================================================================
+    // State and helpers
+    // =====================================================================
+    const answers = {};
+    let step = 0; // questions, then SCHEDULE_STEP, then CONTACT_STEP
+    let visit = null; // { date: 'YYYY-MM-DD', dateLabel, window, time } or null for "no preference"
+    const $ = (id) => document.getElementById(id);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tick = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+    function show(el) {
+      el.hidden = false;
+      el.classList.remove('enter');
+      void el.offsetWidth; // restart animation
+      el.classList.add('enter');
+    }
+    function focusHeading(el) { requestAnimationFrame(() => el.focus({ preventScroll: true })); window.scrollTo(0, 0); }
+    function announce(msg) { $('live').textContent = ''; setTimeout(() => { $('live').textContent = msg; }, 50); }
+
+    // =====================================================================
+    // Quiz rendering
+    // =====================================================================
+    function render() {
+      const n = step + 1;
+      $('step-label').textContent = `Step ${n} of ${TOTAL_STEPS}`;
+      $('bar').setAttribute('aria-valuenow', String(n));
+      $('bar-fill').style.width = `${(n / TOTAL_STEPS) * 100}%`;
+
+      $('q-screen').hidden = true;
+      $('schedule-screen').hidden = true;
+      $('contact-screen').hidden = true;
+
+      if (step < QUESTIONS.length) {
+        const q = QUESTIONS[step];
+        const opts = typeof q.options === 'function' ? q.options() : q.options;
+        $('q-title').textContent = q.title;
+        $('q-help').hidden = !q.help;
+        $('q-help').textContent = q.help || '';
+        $('options').innerHTML = '';
+        opts.forEach((label) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'opt';
+          b.setAttribute('aria-pressed', String(answers[q.key] === label));
+          b.innerHTML = `<span></span><span class="tick">${tick}</span>`;
+          b.firstChild.textContent = label;
+          b.addEventListener('click', () => choose(q.key, label, b));
+          $('options').appendChild(b);
+        });
+        show($('q-screen'));
+        focusHeading($('q-title'));
+        announce(`Step ${n} of ${TOTAL_STEPS}. ${q.title}`);
+      } else if (step === SCHEDULE_STEP) {
+        renderSchedule();
+        show($('schedule-screen'));
+        focusHeading($('schedule-title'));
+        announce(`Step ${n} of ${TOTAL_STEPS}. When's a good time for your free estimate?`);
+      } else {
+        show($('contact-screen'));
+        focusHeading($('contact-title'));
+        announce(`Step ${n} of ${TOTAL_STEPS}. Where should we send your estimate?`);
+      }
+    }
+
+    function choose(key, label, btn) {
+      // A new service can change which budget list applies, so clear an old budget.
+      if (key === 'service' && answers.service !== label) delete answers.budget;
+      answers[key] = label;
+      $('options').querySelectorAll('.opt').forEach((o) => o.setAttribute('aria-pressed', String(o === btn)));
+      setTimeout(() => { step += 1; render(); }, reduceMotion ? 0 : 250); // auto-advance
+    }
+
+    // =====================================================================
+    // Visit picker (day + time window)
+    // =====================================================================
+    function openDays() {
+      const s = CONFIG.schedule, out = [];
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + s.startInDays);
+      while (out.length < s.daysToShow) {
+        if (s.workDays.includes(d.getDay())) out.push(new Date(d));
+        d.setDate(d.getDate() + 1);
+      }
+      return out;
+    }
+    const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const longDate = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+
+    let pickedDay = null; // Date the visitor tapped (before choosing a time)
+
+    function renderSchedule() {
+      const dates = $('dates');
+      dates.innerHTML = '';
+      openDays().forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'date';
+        b.setAttribute('aria-label', longDate(d));
+        const selected = pickedDay ? isoDate(pickedDay) === isoDate(d) : visit && visit.date === isoDate(d);
+        b.setAttribute('aria-pressed', String(!!selected));
+        b.innerHTML = '<span class="dow" aria-hidden="true"></span><span class="day" aria-hidden="true"></span>';
+        b.children[0].textContent = d.toLocaleDateString('en-US', { weekday: 'short' });
+        b.children[1].textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        b.addEventListener('click', () => pickDay(d, b));
+        dates.appendChild(b);
+      });
+      if (!pickedDay && visit) pickedDay = new Date(visit.date + 'T12:00:00');
+      renderWindows();
+    }
+
+    function pickDay(d, btn) {
+      pickedDay = d;
+      $('dates').querySelectorAll('.date').forEach((o) => o.setAttribute('aria-pressed', String(o === btn)));
+      renderWindows();
+      $('windows').querySelector('.opt').focus({ preventScroll: true });
+      $('windows-wrap').scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    function renderWindows() {
+      $('windows-wrap').hidden = !pickedDay;
+      if (!pickedDay) return;
+      const wins = $('windows');
+      wins.innerHTML = '';
+      CONFIG.schedule.windows.forEach((w) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        const selected = visit && visit.date === isoDate(pickedDay) && visit.window === w.label;
+        b.setAttribute('aria-pressed', String(!!selected));
+        b.innerHTML = `<span><span class="w-label"></span><span class="sub-time"></span></span><span class="tick">${tick}</span>`;
+        b.querySelector('.w-label').textContent = w.label;
+        b.querySelector('.sub-time').textContent = w.time;
+        b.addEventListener('click', () => {
+          visit = { date: isoDate(pickedDay), dateLabel: longDate(pickedDay), window: w.label, time: w.time };
+          wins.querySelectorAll('.opt').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+          setTimeout(() => { step = CONTACT_STEP; render(); }, reduceMotion ? 0 : 250);
+        });
+        wins.appendChild(b);
+      });
+    }
+
+    $('skip-schedule').addEventListener('click', () => {
+      visit = null;
+      pickedDay = null;
+      step = CONTACT_STEP;
+      render();
+    });
+
+    $('start').addEventListener('click', () => {
+      $('landing').hidden = true;
+      show($('quiz'));
+      step = 0;
+      render();
+    });
+
+    $('back').addEventListener('click', () => {
+      if (step === 0) {
+        $('quiz').hidden = true;
+        show($('landing'));
+        focusHeading($('landing-title'));
+        return;
+      }
+      step -= 1;
+      render();
+    });
+
+    // =====================================================================
+    // Contact form
+    // =====================================================================
+    const digits = (s) => s.replace(/\D/g, '');
+
+    function setError(input, errId, msg) {
+      $(errId).textContent = msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+
+    function validate() {
+      const name = $('f-name'), phone = $('f-phone'), zip = $('f-zip'), email = $('f-email');
+      let phoneDigits = digits(phone.value);
+      if (phoneDigits.length === 11 && phoneDigits.startsWith('1')) phoneDigits = phoneDigits.slice(1);
+      const checks = [
+        setError(name, 'e-name', name.value.trim() ? '' : 'Please enter your first name.'),
+        setError(phone, 'e-phone', phoneDigits.length === 10 ? '' : 'Please enter a 10-digit phone number.'),
+        setError(zip, 'e-zip', /^\d{5}$/.test(zip.value.trim()) ? '' : 'Please enter a 5-digit ZIP code.'),
+        setError(email, 'e-email', !email.value.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Please check your email address.')
+      ];
+      const firstBad = [name, phone, zip, email].find((el, i) => !checks[i]);
+      if (firstBad) firstBad.focus();
+      return firstBad ? null : { firstName: name.value.trim(), phone: phoneDigits, zip: zip.value.trim(), email: email.value.trim() };
+    }
+
+    function buildSummary() {
+      const property = {
+        'Residential home': 'A residential',
+        'Commercial property': 'A commercial',
+        'HOA or community': 'An HOA or community',
+        'New construction': 'A new construction'
+      }[answers.propertyType] || 'A';
+      const service = answers.service === 'Not sure yet, I need ideas' ? 'landscaping' : answers.service.replace(/ \(.*\)$/, '').toLowerCase();
+      const budget = answers.budget === 'Not sure yet' ? 'budget to be discussed' : answers.budget;
+      return `${property} ${service} project, ${budget}, starting ${answers.timeline.toLowerCase()}.`
+        .replace('starting just planning for now', 'still in the planning stage');
+    }
+
+    function utmParams() {
+      const out = {};
+      new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'fbclid') out[k] = v; });
+      return out;
+    }
+
+    async function sendLead(lead) {
+      if (!CONFIG.leadWebhookUrl) {
+        console.warn('[Vanterra quiz] No leadWebhookUrl set in CONFIG. This lead was NOT sent anywhere:', lead);
+        return true; // development mode
+      }
+      try {
+        const res = await fetch(CONFIG.leadWebhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(lead)
+        });
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    $('lead-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const contact = validate();
+      if (!contact) return;
+
+      const summary = buildSummary();
+      const visitText = visit ? `${visit.dateLabel}, ${visit.window.toLowerCase()} (${visit.time})` : 'No preference, call to schedule';
+      const lead = {
+        ...contact, ...answers, summary,
+        preferredDate: visit ? visit.date : '',
+        preferredWindow: visit ? `${visit.window} (${visit.time})` : '',
+        preferredVisit: visitText,
+        source: 'estimate-quiz', pageUrl: location.href, submittedAt: new Date().toISOString(),
+        ...utmParams()
+      };
+
+      $('submit').disabled = true;
+      $('submit-text').textContent = 'Sending…';
+      const ok = await sendLead(lead);
+
+      // Thank-you screen
+      $('done-title').textContent = `You're all set, ${contact.firstName}.`;
+      $('summary').textContent = visit ? `${summary} Requested visit: ${visitText}.` : summary;
+      $('next-call').textContent = visit
+        ? `We call you within one business day to confirm your ${visit.dateLabel} ${visit.window.toLowerCase()} visit.`
+        : 'We call you within one business day to set a time.';
+      const offerEnd = new Date(CONFIG.offer.endsOn + 'T23:59:59');
+      if (CONFIG.offer.text && new Date() <= offerEnd) {
+        $('offer').textContent = CONFIG.offer.text;
+        $('offer').hidden = false;
+      }
+      if (!ok) {
+        $('send-error').textContent = `We couldn't send your request just now. Please call us at ${CONFIG.phone} so we don't miss you.`;
+        $('send-error').hidden = false;
+      }
+      if (!CONFIG.leadWebhookUrl) {
+        $('test-json').textContent = JSON.stringify(lead, null, 2);
+        $('testbox').hidden = false;
+      }
+      $('quiz').hidden = true;
+      show($('done'));
+      focusHeading($('done-title'));
+    });
+
+    // =====================================================================
+    // Static links from CONFIG
+    // =====================================================================
+    $('restart').addEventListener('click', () => location.reload());
+    $('privacy-link').href = CONFIG.privacyUrl;
+    $('site-link').href = CONFIG.siteUrl;
+    $('call-btn').href = 'tel:+1' + digits(CONFIG.phone);
+    $('call-text').textContent = `Call us now: ${CONFIG.phone}`;
+  </script>
+</body>
+</html>
