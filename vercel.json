@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/estimate", "destination": "https://estimate.vanterrafl.com/?utm_source=website&utm_medium=old_estimate_page", "permanent": true },
+    { "source": "/estimate/(.*)", "destination": "https://estimate.vanterrafl.com/?utm_source=website&utm_medium=old_estimate_page", "permanent": true }
+  ]
+}
