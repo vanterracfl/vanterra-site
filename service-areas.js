@@ -107,6 +107,11 @@
     var tpl = document.createElement('template');
     tpl.innerHTML = HTML;
     var sec = tpl.content.firstElementChild;
+    // The "Book by Dec 20" offer box disappears on its own once Dec 20 is over (midnight Florida time).
+    if (Date.now() >= Date.parse('2026-12-21T00:00:00-05:00')) {
+      var offer = sec.querySelector('.vt-offer');
+      if (offer) offer.remove();
+    }
     anchor.parentNode.insertBefore(sec, anchor);
     wire(sec);
     return true;
