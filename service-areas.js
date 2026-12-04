@@ -64,7 +64,7 @@
         <p class="vt-label" style="margin:0">Free estimate</p>
         <h4>Book a free estimate in <span id="vt-est-name">Orange County</span></h4>
         <!-- EDIT THE OFFER BELOW. Remove this box after Dec 20. -->
-        <div class="vt-offer"><b>Book by Dec 20:</b> free driveway pressure washing, mowing and edging after your project is complete.</div>
+        <div class="vt-offer"><strong>Book by Dec 20:</strong> free driveway pressure washing, mowing and edging after your project is complete.</div>
         <p class="vt-num">321-371-1673</p>
         <div class="vt-btns"><a class="vt-btn vt-gold" href="tel:+13213711673">Call now</a><a class="vt-btn" href="sms:+13213711673">Send a text</a></div>
         <small>Call or text. Tell us your city and what you want done.</small>
