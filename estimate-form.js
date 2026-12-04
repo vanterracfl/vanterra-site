@@ -12,7 +12,7 @@
         <li>Fully insured team</li>
         <li>Serving Central Florida &amp; the surrounding areas</li>
       </ul>
-      <p class="ve-call">Rather talk? Call <a href="tel:+13213711673">321-371-1673</a>.</p>
+      <p class="ve-call">Rather talk? Call or text <a href="tel:+13213711673">321-371-1673</a>.</p>
     </div>
     <div class="ve-card">
       <a class="ve-btn" href="https://estimate.vanterrafl.com/?utm_source=website&amp;utm_medium=estimate_section">Start my free estimate<span class="ve-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
