@@ -66,7 +66,8 @@
 
     /* ---------- Landing ---------- */
     .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; color: var(--text-3); }
-    .brand span { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .brand { margin-bottom: 28px; }
+    .brand img { display: block; height: 76px; width: auto; }
     .badge {
       display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; margin-bottom: 20px; border-radius: 999px;
       background: var(--accent-surface); border: 1px solid var(--accent-border); color: var(--accent-text);
@@ -206,11 +207,7 @@
       <section id="landing" class="screen" aria-labelledby="landing-title">
         <div class="col">
           <div class="brand">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-            </svg>
-            <span>Vanterra</span>
+            <img src="https://vanterra-site-weld.vercel.app/logo.webp" alt="Vanterra Outdoor Development" width="758" height="394">
           </div>
 
           <span class="badge">
