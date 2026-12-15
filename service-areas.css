@@ -1,4 +1,4 @@
-/* Vanterra "Service areas" tabs section. Markup and behavior: service-areas.js */
+/* AMERIGRASS LUXURY LANDSCAPES "Service areas" tabs section. Markup and behavior: service-areas.js */
 #vt-areas{--g-deep:#12281C;--g-panel:#21412F;--g-panel2:#284B37;--g-line:#35604A;--gold:#D4A437;--gold-hi:#F0CB6A;--cream:#F2E6C8;--muted:#B9C4B4;background:var(--g-deep);color:var(--cream);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;padding:72px 0;text-align:left}
 #vt-areas *,#vt-areas *::before,#vt-areas *::after{box-sizing:border-box}
 #vt-areas .vt-wrap{max-width:1200px;margin:0 auto;padding:0 24px}

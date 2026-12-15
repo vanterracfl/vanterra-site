@@ -1,4 +1,4 @@
-// Vanterra "Service areas" tabs section. Styles: service-areas.css
+// AMERIGRASS LUXURY LANDSCAPES "Service areas" tabs section. Styles: service-areas.css
 // It is added to the page just above the Contact section once the site has loaded.
 (function () {
   var HTML = `<section id="vt-areas" aria-labelledby="vt-areas-h">

@@ -1,4 +1,4 @@
-Vanterra website - ready to host
+AMERIGRASS LUXURY LANDSCAPES website - ready to host
 ================================
 
 This folder is the finished website. Upload EVERYTHING in it (index.html, assets/,
