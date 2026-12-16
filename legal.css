@@ -12,3 +12,4 @@
 .legal .lg-body li::marker{color:#e2ad48}
 .legal .lg-body a{color:#1a3627;font-weight:600;text-decoration:underline;text-decoration-color:#e2ad48;text-underline-offset:4px;overflow-wrap:anywhere}
 @media (min-width:640px){.legal{padding:96px 0 144px}.legal .lg-wrap{padding:0 32px}}
+@media (min-width:768px){.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}

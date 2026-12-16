@@ -612,7 +612,7 @@
   }
 
   // Every "free estimate" / "request a proposal" link on the site stays on this page and scrolls to the quiz.
-  var OLD_LINK = /estimate\.vanterrafl\.com|\/estimate\/?$/;
+  var OLD_LINK = /^\/estimate\/?$/;
   function fixLinks() {
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {

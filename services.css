@@ -1,0 +1,29 @@
+/* Service pages (services/). Builds on legal.css */
+.sv .sv-crumbs{margin:0 0 28px;font:500 .85rem/1.5 Manrope,system-ui,sans-serif;color:rgba(26,54,39,.6)}
+.sv .sv-crumbs a{color:#1a3627;text-decoration:underline;text-decoration-color:#e2ad48;text-underline-offset:3px}
+.sv .sv-intro{margin:20px 0 0;font:400 1.15rem/1.65 Manrope,system-ui,sans-serif;color:rgba(26,54,39,.8)}
+.sv .sv-hero{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:36px 0 0;border-radius:20px}
+.sv .lg-body h2{margin:36px 0 14px;font:400 1.75rem/1.2 Fraunces,Georgia,serif;color:#1a3627}
+.sv .lg-body h2:first-child{margin-top:0}
+.sv .sv-steps{margin:0 0 20px;padding-left:1.25rem;list-style:decimal}
+.sv .sv-steps li{margin:0 0 12px;padding-left:4px}
+.sv .sv-steps li::marker{color:#9a6a24;font-weight:700}
+.sv .sv-cta{margin:40px 0;padding:28px;border-radius:20px;background:#1a3627;color:rgba(251,249,244,.85);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.sv .sv-cta p{margin:0}
+.sv .sv-cta .sv-cta-h{margin:0 0 6px;font:400 1.5rem/1.2 Fraunces,Georgia,serif;color:#fbf9f4}
+.sv .sv-cta a,.sv .lg-body .sv-cta a{color:#e2ad48;text-decoration-color:rgba(226,173,72,.5)}
+.sv .lg-body .sv-cta a.sv-btn,.sv .sv-btn{display:inline-flex;align-items:center;border-radius:999px;background:#e2ad48;color:#10241a;padding:14px 24px;font:700 1rem/1.2 Manrope,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.sv .sv-btn:hover{background:#d39b33}
+.sv .sv-faq{border-top:1px solid rgba(26,54,39,.12);padding:14px 0}
+.sv .sv-faq:last-of-type{border-bottom:1px solid rgba(26,54,39,.12);margin-bottom:20px}
+.sv .sv-faq summary{cursor:pointer;font-weight:700;color:#1a3627}
+.sv .sv-faq p{margin:10px 0 0}
+.sv .lg-body .sv-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.sv .lg-body .sv-links li{margin:0;padding:0}
+.sv .lg-wrap.sv-wide{max-width:72rem}
+.sv .sv-grid{margin:40px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.sv .sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(26,54,39,.1);border-radius:18px;overflow:hidden;text-decoration:none;color:#1a3627;transition:transform .2s ease,box-shadow .2s ease}
+.sv .sv-card:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(26,54,39,.6)}
+.sv .sv-card img{width:100%;height:170px;object-fit:cover;display:block}
+.sv .sv-card-t{padding:16px 18px 4px;font:400 1.25rem/1.25 Fraunces,Georgia,serif}
+.sv .sv-card-d{padding:0 18px 18px;font:400 .9rem/1.5 Manrope,system-ui,sans-serif;color:rgba(26,54,39,.7)}
