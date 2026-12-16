@@ -1,8 +1,9 @@
-// Adds "Explore our services" links (one per service page) at the end of the Services section,
+// Adds "Explore our services" links (one per service page) above the service list in the Services section,
 // and the same links to the footer, once the site has loaded. Helps visitors and Google find every service page.
 (function () {
   var LINKS = '<li><a href="/services/lawn-care">Lawn Care &amp; Property Maintenance</a></li><li><a href="/services/landscape-design">Landscape Design &amp; Installation</a></li><li><a href="/services/pavers-hardscaping">Pavers &amp; Hardscaping</a></li><li><a href="/services/commercial-landscaping">Commercial Landscaping</a></li><li><a href="/services/tree-palm-services">Tree &amp; Palm Services</a></li><li><a href="/services/irrigation-landscape-lighting">Irrigation &amp; Landscape Lighting</a></li><li><a href="/services/sports-fields">Sports Field Development</a></li><li><a href="/services/land-clearing">Land Clearing &amp; Site Preparation</a></li>';
   var CSS = '#ag-svc-links{max-width:80rem;margin:48px auto 0;padding:0 20px}' +
+    '#ag-svc-links.ag-top{max-width:none;margin:40px 0 0;padding:0}' +
     '#ag-svc-links p{margin:0 0 14px;font:600 .75rem/1 Manrope,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#e2ad48}' +
     '#ag-svc-links ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}' +
     '#ag-svc-links a{display:inline-flex;padding:10px 18px;border-radius:999px;border:1px solid rgba(26,54,39,.18);background:#fff;color:#1a3627;font:600 .9rem/1.3 Manrope,system-ui,sans-serif;text-decoration:none}' +
@@ -17,7 +18,11 @@
       var box = document.createElement('div');
       box.id = 'ag-svc-links';
       box.innerHTML = '<p>Explore our services</p><ul>' + LINKS + '<li><a href="/services" style="background:#e2ad48;border-color:#e2ad48;color:#10241a">See all services &#x2192;</a></li></ul>';
-      sec.appendChild(box);
+      // Put it between the section heading and the service list; fall back to the end of the section.
+      var list = sec.querySelector('ul');
+      var grid = list && list.parentNode;
+      if (grid && grid.parentNode && grid !== sec) { box.className = 'ag-top'; grid.parentNode.insertBefore(box, grid); }
+      else sec.appendChild(box);
     }
     var nav = document.querySelector('footer nav[aria-label="Footer"]');
     if (nav && !document.getElementById('ag-foot-svc')) {
