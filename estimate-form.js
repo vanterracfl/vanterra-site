@@ -27,6 +27,12 @@
   var PHONE_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>';
   var TICK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
+  // Consent wording shown next to the checkboxes, and saved with every lead as proof of what they agreed to.
+  var BIZ = 'AMERIGRASS LUXURY LANDSCAPES';
+  var SMS_TEXT = 'I agree to receive text messages from ' + BIZ + ' about my estimate, appointment and project at the phone number I provided. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.';
+  var SMS_MKT_TEXT = 'I agree to receive occasional offers and promotions by text from ' + BIZ + '. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.';
+  function plain(html) { return html.replace(/&amp;/g, '&'); }
+
   var CSS = [
     '#estimate .ve-card.aq{padding:32px 28px;display:block;text-align:left;align-items:stretch;font-family:Manrope,system-ui,sans-serif;color:#1a3627}',
     '#estimate .aq *{box-sizing:border-box}',
@@ -58,13 +64,14 @@
     '#estimate .aq-tick{margin-left:auto;width:20px;height:20px;flex-shrink:0;border-radius:50%;border:1.5px solid rgba(26,54,39,.35);display:grid;place-items:center;color:transparent}',
     '#estimate .aq-opt[aria-pressed="true"] .aq-tick{background:#1a3627;border-color:#1a3627;color:#fff}',
     /* buttons */
-    '#estimate .aq-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px 24px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;background:#1a3627;color:#fbf9f4;font-size:1rem;font-weight:700;transition:background .2s ease,transform .1s ease}',
-    '#estimate .aq-btn:hover{background:#224631}',
+    '#estimate .aq-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:15px 24px;border:0;border-radius:999px;cursor:pointer;text-decoration:none;background:#e2ad48;color:#10241a;font-size:1rem;font-weight:700;box-shadow:0 10px 24px -12px rgba(154,106,36,.7);transition:background .2s ease,transform .1s ease}',
+    '#estimate .aq-btn:hover{background:#d39b33}',
     '#estimate .aq-btn:active{transform:scale(.98)}',
     '#estimate .aq-btn .aq-arrow{display:flex;transition:transform .2s ease}',
     '#estimate .aq-btn:hover .aq-arrow{transform:translateX(3px)}',
-    '#estimate .aq-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}',
-    '#estimate .aq-ghost{background:#fff;color:#1a3627;border:1.5px solid rgba(26,54,39,.28);margin-top:12px}',
+    '#estimate .aq-btn[disabled]{background:#f1ece1;color:rgba(26,54,39,.62);box-shadow:none;cursor:not-allowed;transform:none}',
+    '#estimate .aq-btn[disabled] .aq-arrow{transform:none}',
+    '#estimate .aq-ghost{background:#fff;color:#1a3627;border:1.5px solid rgba(26,54,39,.28);box-shadow:none;margin-top:12px}',
     '#estimate .aq-ghost:hover{background:#f5f1e8;border-color:#1a3627}',
     '#estimate .aq-fine{margin:14px 0 0;font-size:.78rem;line-height:1.5;color:rgba(26,54,39,.72);text-align:center}',
     '#estimate .aq-fine a{color:#1a3627;text-decoration:underline}',
@@ -94,6 +101,12 @@
     '#estimate .aq-err{display:block;margin-top:5px;font-size:.75rem;font-weight:500;color:#B42318}',
     '#estimate .aq-err:empty{display:none}',
     '#estimate .aq-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+    '#estimate .aq-consent{margin:6px 0 0;display:grid;gap:10px}',
+    '#estimate .aq-check{display:flex;gap:10px;align-items:flex-start;font-size:.78rem;line-height:1.45;color:rgba(26,54,39,.85);cursor:pointer}',
+    '#estimate .aq-check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:#1a3627;cursor:pointer}',
+    '#estimate .aq-check a{color:#1a3627;text-decoration:underline}',
+    '#estimate .aq-check b{font-weight:700;color:#1a3627}',
+    '#estimate .aq-check.aq-bad{color:#B42318}',
     '#estimate .aq-photo{margin-top:16px;border:1.5px solid rgba(26,54,39,.2);border-radius:14px;overflow:hidden;background:#fff}',
     '#estimate .aq-photo iframe{display:block;width:100%;height:610px;border:0}',
     /* thank-you */
@@ -170,8 +183,14 @@
 '              <div class="aq-field"><label for="aq-f-zip">ZIP code</label><input id="aq-f-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="aq-e-zip"><span class="aq-err" id="aq-e-zip"></span></div>\n' +
 '            </div>\n' +
 '            <div class="aq-field"><label for="aq-f-email">Email <span>(optional)</span></label><input id="aq-f-email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="aq-e-email"><span class="aq-err" id="aq-e-email"></span></div>\n' +
+'            <div class="aq-consent">\n' +
+'              <label class="aq-check" id="aq-terms-wrap"><input type="checkbox" id="aq-terms" required aria-describedby="aq-e-terms"><span><b>Required:</b> I agree to the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>\n' +
+'              <span class="aq-err" id="aq-e-terms"></span>\n' +
+'              <label class="aq-check"><input type="checkbox" id="aq-sms"><span>' + SMS_TEXT + '</span></label>\n' +
+'              <label class="aq-check"><input type="checkbox" id="aq-sms-mkt"><span>' + SMS_MKT_TEXT + '</span></label>\n' +
+'            </div>\n' +
 '            <button type="submit" class="aq-btn" id="aq-submit"><span id="aq-submit-text">Continue</span><span class="aq-arrow">' + ARROW + '</span></button>\n' +
-'            <p class="aq-fine">We\'ll only use this to contact you about your estimate. <a href="/privacy" id="aq-privacy">Privacy policy</a></p>\n' +
+'            <p class="aq-fine">Text consent is optional and is not a condition of purchase. By submitting, you ask us to contact you about this estimate. <a href="/privacy" id="aq-privacy" target="_blank" rel="noopener">Privacy policy</a></p>\n' +
 '          </form>\n' +
 '        </div>\n' +
 '\n' +
@@ -445,10 +464,22 @@
       setError(zip, 'e-zip', /^\d{5}$/.test(zip.value.trim()) ? '' : 'Please enter a 5-digit ZIP code.'),
       setError(email, 'e-email', !emailVal || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? '' : 'Please check your email address.')
     ];
+    var terms = $('terms');
+    fields.push(terms);
+    checks.push(setError(terms, 'e-terms', terms.checked ? '' : 'Please agree to the Terms & Conditions and Privacy Policy to continue.'));
+    $('terms-wrap').classList.toggle('aq-bad', !terms.checked);
     var firstBad = null;
     for (var i = 0; i < fields.length; i++) { if (!checks[i]) { firstBad = fields[i]; break; } }
     if (firstBad) { firstBad.focus(); return null; }
-    return { firstName: name.value.trim(), lastName: last.value.trim(), phone: phoneDigits, zip: zip.value.trim(), email: emailVal };
+    return {
+      firstName: name.value.trim(), lastName: last.value.trim(), phone: phoneDigits, zip: zip.value.trim(), email: emailVal,
+      termsAccepted: 'yes',
+      smsConsent: $('sms').checked ? 'yes' : 'no',
+      smsMarketingConsent: $('sms-mkt').checked ? 'yes' : 'no',
+      smsConsentText: $('sms').checked ? plain(SMS_TEXT) : '',
+      smsMarketingConsentText: $('sms-mkt').checked ? plain(SMS_MKT_TEXT) : '',
+      consentAt: new Date().toISOString()
+    };
   }
 
   function buildSummary() {
@@ -573,6 +604,7 @@
     });
 
     $('privacy').href = CONFIG.privacyUrl;
+    $('terms').addEventListener('change', function () { if (this.checked) { setError(this, 'e-terms', ''); $('terms-wrap').classList.remove('aq-bad'); } });
     $('call').href = 'tel:+1' + digits(CONFIG.phone);
     $('call-text').textContent = 'Call us now: ' + CONFIG.phone;
 
