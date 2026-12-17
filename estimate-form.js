@@ -7,7 +7,7 @@
   // CONFIG: edit this block only.
   // =====================================================================
   var CONFIG = {
-    brand: 'AmeriGrass',
+    brand: 'AmeriGrass Luxury Landscapes',
     phone: '321-371-1673',
     privacyUrl: '/privacy',
     // GoHighLevel workflow "Estimate Quiz - Lead Intake" (Inbound Webhook trigger).
@@ -28,7 +28,7 @@
   var TICK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="20 6 9 17 4 12"></polyline></svg>';
 
   // Consent wording shown next to the checkboxes, and saved with every lead as proof of what they agreed to.
-  var BIZ = 'AMERIGRASS LUXURY LANDSCAPES';
+  var BIZ = 'AmeriGrass Luxury Landscapes';
   var SMS_TEXT = 'I agree to receive text messages from ' + BIZ + ' about my estimate, appointment and project at the phone number I provided. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.';
   var SMS_MKT_TEXT = 'I agree to receive occasional offers and promotions by text from ' + BIZ + '. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out.';
   function plain(html) { return html.replace(/&amp;/g, '&'); }
@@ -525,7 +525,11 @@
     return sendLead(lead).then(function (ok) {
       sendOk = ok;
       lastLead = lead;
-      if (ok) px('track', 'Lead', { content_name: 'Free estimate', service: answers.service || '' });
+      if (ok) {
+        // Conversion: GA4 generate_lead + Meta standard Lead (see analytics.js).
+        if (window.agTrack) window.agTrack('generate_lead', { form_name: 'estimate_quiz', content_name: 'Free estimate', service: answers.service || '' }, 'Lead');
+        else px('track', 'Lead', { content_name: 'Free estimate', service: answers.service || '' });
+      }
       if (ok && pickedSlot) px('track', 'Schedule', { content_name: 'Free estimate visit', service: answers.service || '' });
     });
   }

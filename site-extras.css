@@ -1,0 +1,10 @@
+/* Footer extras on every page: service areas line and social / review links. */
+.ag-foot-extra{margin-top:40px;padding-top:28px;border-top:1px solid rgba(251,249,244,.1);display:flex;flex-direction:column;gap:20px}
+@media (min-width:768px){.ag-foot-extra{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}}
+.ag-areas{margin:0;max-width:46rem;font-size:.875rem;line-height:1.7}
+.ag-areas-h{display:block;margin-bottom:6px;font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fbf9f4}
+.ag-social{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ag-social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(251,249,244,.2);color:inherit;font-size:.875rem;font-weight:600;text-decoration:none;transition:border-color .2s,color .2s}
+.ag-social a:hover,.ag-social a:focus-visible{border-color:#efd796;color:#efd796}
+.ag-social svg{width:18px;height:18px;flex:none}
+.ag-social .ag-review{padding:0 16px}

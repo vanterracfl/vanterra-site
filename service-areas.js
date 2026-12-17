@@ -1,4 +1,4 @@
-// AMERIGRASS LUXURY LANDSCAPES "Service areas" tabs section. Styles: service-areas.css
+// AmeriGrass Luxury Landscapes "Service areas" tabs section. Styles: service-areas.css
 // It is added to the page just above the Contact section once the site has loaded.
 (function () {
   var HTML = `<section id="vt-areas" aria-labelledby="vt-areas-h">
@@ -27,35 +27,35 @@
           <p class="vt-lead">Front-yard makeovers, new sod and lawn care, plant beds and pavers for homeowners from Orlando to Winter Garden.</p>
           <p class="vt-label">Cities we serve</p>
           <ul class="vt-cities"><li>Orlando</li><li>Winter Park</li><li>Winter Garden</li><li>Apopka</li><li>Ocoee</li><li>Windermere</li><li>Maitland</li></ul>
-          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Sod &amp; lawn restoration</span><span>Pavers &amp; hardscapes</span><span>Lawn care plans</span></div>
+          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Pavers &amp; hardscapes</span><span>Sod &amp; lawn restoration</span><span>Lawn care plans</span></div>
         </div>
         <div class="vt-panel" role="tabpanel" id="vt-p-osceola" aria-labelledby="vt-t-osceola" hidden>
           <h3>Osceola County</h3>
           <p class="vt-lead">Curb-appeal installs and lawn care for Kissimmee, St. Cloud and the surrounding neighborhoods, including HOA communities.</p>
           <p class="vt-label">Cities we serve</p>
           <ul class="vt-cities"><li>Kissimmee</li><li>St. Cloud</li><li>Celebration</li><li>Poinciana</li><li>Harmony</li></ul>
-          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Sod &amp; lawn restoration</span><span>Pavers &amp; hardscapes</span><span>Lawn care plans</span></div>
+          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Pavers &amp; hardscapes</span><span>Sod &amp; lawn restoration</span><span>Lawn care plans</span></div>
         </div>
         <div class="vt-panel" role="tabpanel" id="vt-p-seminole" aria-labelledby="vt-t-seminole" hidden>
           <h3>Seminole County</h3>
           <p class="vt-lead">Landscape design, fresh sod and plant beds for homes across Seminole County.</p>
           <p class="vt-label">Cities we serve</p>
           <ul class="vt-cities"><li>Lake Mary</li><li>Sanford</li><li>Oviedo</li><li>Longwood</li><li>Winter Springs</li><li>Altamonte Springs</li><li>Casselberry</li></ul>
-          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Sod &amp; lawn restoration</span><span>Pavers &amp; hardscapes</span><span>Lawn care plans</span></div>
+          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Pavers &amp; hardscapes</span><span>Sod &amp; lawn restoration</span><span>Lawn care plans</span></div>
         </div>
         <div class="vt-panel" role="tabpanel" id="vt-p-lake" aria-labelledby="vt-t-lake" hidden>
           <h3>Lake County</h3>
           <p class="vt-lead">Landscaping and lawn care across Lake County, from Clermont to Mount Dora.</p>
           <p class="vt-label">Cities we serve</p>
           <ul class="vt-cities"><li>Clermont</li><li>Minneola</li><li>Groveland</li><li>Mount Dora</li><li>Eustis</li><li>Leesburg</li></ul>
-          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Sod &amp; lawn restoration</span><span>Pavers &amp; hardscapes</span><span>Lawn care plans</span></div>
+          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Pavers &amp; hardscapes</span><span>Sod &amp; lawn restoration</span><span>Lawn care plans</span></div>
         </div>
         <div class="vt-panel" role="tabpanel" id="vt-p-polk" aria-labelledby="vt-t-polk" hidden>
           <h3>Polk County</h3>
           <p class="vt-lead">Landscape installs and lawn care for Davenport, Haines City and nearby communities.</p>
           <p class="vt-label">Cities we serve</p>
           <ul class="vt-cities"><li>Davenport</li><li>Haines City</li><li>Lakeland</li><li>Winter Haven</li></ul>
-          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Sod &amp; lawn restoration</span><span>Pavers &amp; hardscapes</span><span>Lawn care plans</span></div>
+          <div class="vt-svc"><span>Landscape design &amp; installation</span><span>Pavers &amp; hardscapes</span><span>Sod &amp; lawn restoration</span><span>Lawn care plans</span></div>
         </div>
         <p class="vt-more">Not sure if we cover you? <a href="tel:+13213711673">Call 321-371-1673</a> or <a href="sms:+13213711673">send a text</a> with your ZIP code.</p>
       </div>
